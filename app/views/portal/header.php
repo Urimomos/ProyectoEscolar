@@ -17,6 +17,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="<?= $url_recursos ?>img/system/mtv-logo.jpg" type="image/x-icon">
   <title>MTV Awards | Votaciones 2025</title>
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
@@ -69,7 +70,26 @@
         <?php if($is_logged && $is_audiencia): ?>
             <li class="nav-item dropdown">
                 <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">
-                    <img src="<?= $url_recursos ?>img/users/<?= $_SESSION['img'] ?? 'user.png' ?>" class="user-image img-circle elevation-2" style="width: 30px; height: 30px;">
+                    <?php
+                        // --- LÓGICA DE IMAGEN DE USUARIO ---
+                        // 1. Imagen por defecto
+                        $img_user_url = BASE_URL . "recursos/img/users/user.png"; 
+                        
+                        if(isset($_SESSION["img"]) && !empty($_SESSION["img"])){
+                            $foto_sess = $_SESSION["img"];
+                            // Rutas Físicas (para comprobar existencia)
+                            $ruta_fisica_u = ROOT_PATH . "recursos" . DS . "img" . DS . "users" . DS . $foto_sess;
+                            $ruta_fisica_a = ROOT_PATH . "recursos" . DS . "img" . DS . "artistas" . DS . $foto_sess;
+
+                            // Comprobar y asignar URL
+                            if(file_exists($ruta_fisica_u)){
+                                $img_user_url = BASE_URL . "recursos/img/users/" . $foto_sess;
+                            } elseif(file_exists($ruta_fisica_a)){
+                                $img_user_url = BASE_URL . "recursos/img/artistas/" . $foto_sess;
+                            }
+                        }
+                    ?>
+                    <img src="<?= $img_user_url ?>" class="user-image img-circle elevation-2" style="width: 30px; height: 30px; object-fit: cover;" alt="User Image">
                     <?= $_SESSION['nickname'] ?>
                 </a>
                 <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
@@ -78,7 +98,7 @@
             </li>
         <?php else: ?>
             <li class="nav-item">
-                <a href="../../../index.php" class="btn btn-outline-warning btn-sm mr-2">Iniciar Sesión</a>
+                <a href="../../../login.php" class="btn btn-outline-warning btn-sm mr-2">Iniciar Sesión</a>
             </li>
             <li class="nav-item">
                 <a href="registro.php" class="btn btn-warning btn-sm text-dark">Registrarse</a>

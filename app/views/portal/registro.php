@@ -103,7 +103,7 @@
 
       <div class="social-auth-links text-center">
         <p>- O -</p>
-        <a href="../../../index.php" class="text-warning">Ya tengo cuenta, iniciar sesión</a>
+        <a href="../../../login.php" class="text-warning">Ya tengo cuenta, iniciar sesión</a>
         <br>
         <a href="./index.php" class="text-light"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
       </div>

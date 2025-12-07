@@ -23,7 +23,7 @@
                 if($data->estatus_usuario != 2){
                     $type = 'warning';
                     $message = 'El usuario está inactivo o deshabilitado.';
-                    header('Location: ../../../index.php?error='.$message.'&type='.$type);
+                    header('Location: ../../../login.php?error='.$message.'&type='.$type);
                     exit();
                 }
 
@@ -67,19 +67,19 @@
 
                 $type = 'danger';
                 $message = 'Correo electrónico o contraseña son incorrectas.';
-                header('Location: ../../../index.php?error='.$message.'&type='.$type);
+                header('Location: ../../../login.php?error='.$message.'&type='.$type);
                 exit();
             }
         } else {
             $type = 'warning';
             $message = 'Las credenciales de acceso son requeridas.';
-            header('Location: ../../../index.php?error='.$message.'&type='.$type);
+            header('Location: ../../../login.php?error='.$message.'&type='.$type);
             exit();
         }
     } else {
         $type = 'warning';
         $message = 'Error al procesar los datos...';
-        header('Location: ../../../index.php?error='.$message.'&type='.$type);
+        header('Location: ../../../login.php?error='.$message.'&type='.$type);
         exit();
     }
 ?>

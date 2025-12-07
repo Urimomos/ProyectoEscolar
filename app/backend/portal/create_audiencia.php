@@ -43,7 +43,7 @@
         if($tabla_usuario->createUser($data)){
             // Si se crea con éxito, lo mandamos al login principal con mensaje
             // Ojo: ruta relativa desde este archivo hacia el index raíz
-            header('Location: ../../../index.php?error=Registro exitoso. Inicia sesión ahora.&type=success');
+            header('Location: ../../../login.php?error=Registro exitoso. Inicia sesión ahora.&type=success');
             exit();
         } else {
             $_SESSION['message'] = array("type" => "error", "description" => "El correo ya está registrado o hubo un error.", "title" => "Error BD");
